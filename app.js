@@ -276,7 +276,37 @@
   paintTuning(); paintVoice(); drawStrings(); showIdle();
   requestAnimationFrame(tick);
 
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // ---------- Install as an app ----------
+  var installPrompt = null;
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function paintInstall() {
+    var can = !!installPrompt && !standalone;
+    $('install').hidden = !can;
+    $('install2').hidden = !can;
+    // No prompt from the browser (iPhone, or Chrome hasn't offered yet): show the manual route.
+    $('installhint').hidden = can || standalone;
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      $('installhint').innerHTML = 'To install: tap <b>Share</b>, then <b>Add to Home Screen</b>.';
+    }
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installPrompt = e;
+    paintInstall();
+  });
+  window.addEventListener('appinstalled', function () {
+    installPrompt = null; standalone = true; paintInstall();
+  });
+  function install() {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt.userChoice.then(function () { installPrompt = null; paintInstall(); });
+  }
+  $('install').addEventListener('click', install);
+  $('install2').addEventListener('click', install);
+  paintInstall();
+
+  if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 })();

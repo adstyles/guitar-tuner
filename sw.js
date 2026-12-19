@@ -1,7 +1,7 @@
 // Offline support: keep the app's files on the phone, refresh them in the background.
-var CACHE = 'tuner-v1';
+var CACHE = 'tuner-v2';
 var FILES = ['./', 'index.html', 'style.css', 'pitch.js', 'app.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
