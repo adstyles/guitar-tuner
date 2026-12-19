@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guitar tuner</title>
+<meta name="description" content="Hands-free guitar tuner. Pluck a string and it tells you which string it is and whether to tighten or loosen it. Standard and drop D tuning.">
+<meta name="theme-color" content="#1b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tuner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>Tuner</h1>
+    <div class="seg" role="radiogroup" aria-label="Tuning">
+      <button id="t-standard" role="radio" data-tuning="standard">Standard</button>
+      <button id="t-dropd" role="radio" data-tuning="dropd">Drop D</button>
+    </div>
+    <button id="voice" class="icon" aria-pressed="true" aria-label="Voice guidance on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+  </header>
+
+  <section id="strings" aria-label="Strings"></section>
+
+  <section id="readout" aria-live="off">
+    <div id="note">–</div>
+    <div id="action">Pluck a string</div>
+    <div id="meter" aria-hidden="true">
+      <div class="scale"><span>-50</span><span>-25</span><span>0</span><span>+25</span><span>+50</span></div>
+      <div class="track"><div class="zone"></div><div id="needle"></div></div>
+      <div class="ends"><span>Flat · tighten</span><span>Sharp · loosen</span></div>
+    </div>
+    <div id="detail">&nbsp;</div>
+  </section>
+
+  <footer>
+    <button id="reset" class="ghost">Start over</button>
+    <span id="status">Mic off</span>
+  </footer>
+
+  <div id="start" class="overlay">
+    <div class="card">
+      <svg class="hero" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4" opacity=".25"/>
+        <path d="M24 82 A44 44 0 0 1 96 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <line x1="60" y1="84" x2="60" y2="28" stroke="var(--good)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="60" cy="84" r="8" fill="var(--good)"/>
+      </svg>
+      <h2>Hands-free tuning</h2>
+      <p>Pluck any string. The tuner works out which string it is and tells you out loud whether to tighten or loosen the peg. Your screen stays on while it listens.</p>
+      <button id="go" class="primary">Start listening</button>
+      <p id="err" class="err" hidden></p>
+    </div>
+  </div>
+</main>
+<script src="pitch.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
