@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guitar tuner</title>
-<meta name="description" content="Hands-free guitar tuner. Pluck a string and it tells you which string it is and whether to tighten or loosen it. Standard and drop D tuning.">
-<meta name="theme-color" content="#1b1030">
+<meta name="description" content="Retro analogue guitar tuner. Pluck a string and the needle shows whether to tighten or loosen it. Standard and drop D tuning.">
+<meta name="theme-color" content="#2b1a10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,56 +13,77 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="app">
-  <header>
-    <h1>Tuner</h1>
-    <div class="seg" role="radiogroup" aria-label="Tuning">
+  <section class="plate top">
+    <span class="screw tl"></span><span class="screw tr"></span>
+    <h1>Tuner<small>Model G-6</small></h1>
+    <div class="switch" role="radiogroup" aria-label="Tuning">
       <button id="t-standard" role="radio" data-tuning="standard">Standard</button>
       <button id="t-dropd" role="radio" data-tuning="dropd">Drop D</button>
     </div>
-    <button id="voice" class="icon" aria-pressed="true" aria-label="Voice guidance on">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
-    </button>
-  </header>
-
-  <section id="strings" aria-label="Strings"></section>
-
-  <section id="readout" aria-live="off">
-    <div id="note">–</div>
-    <div id="action">Pluck a string</div>
-    <div id="meter" aria-hidden="true">
-      <div class="scale"><span>-50</span><span>-25</span><span>0</span><span>+25</span><span>+50</span></div>
-      <div class="track"><div class="zone"></div><div id="needle"></div></div>
-      <div class="ends"><span>Flat · tighten</span><span>Sharp · loosen</span></div>
-    </div>
-    <div id="detail">&nbsp;</div>
   </section>
 
-  <footer>
-    <button id="reset" class="ghost">Start over</button>
-    <button id="install" class="pill" hidden>Install app</button>
-    <span id="status">Mic off</span>
-  </footer>
-
-  <div id="start" class="overlay">
-    <div class="card">
-      <svg class="hero" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4" opacity=".25"/>
-        <path d="M24 82 A44 44 0 0 1 96 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-        <line x1="60" y1="84" x2="60" y2="28" stroke="var(--good)" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="60" cy="84" r="8" fill="var(--good)"/>
-      </svg>
-      <h2>Hands-free tuning</h2>
-      <p>Pluck any string. The tuner works out which string it is and tells you out loud whether to tighten or loosen the peg. Your screen stays on while it listens.</p>
-      <button id="go" class="primary">Start listening</button>
-      <button id="install2" class="secondary" hidden>Install as an app</button>
-      <p id="installhint" class="hint" hidden>To install: open your browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>
-      <p id="err" class="err" hidden></p>
+  <section class="meter" aria-label="Tuning meter">
+    <div class="bezel">
+      <div class="dial">
+        <svg id="dial" viewBox="0 0 300 190" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="85%" r="80%">
+              <stop offset="0" stop-color="#fff6d8"/>
+              <stop offset=".6" stop-color="#f3dfa8"/>
+              <stop offset="1" stop-color="#d9bb78"/>
+            </radialGradient>
+            <filter id="paper" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+              <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .15  0 0 0 .18 0"/>
+              <feComposite in2="SourceGraphic" operator="in"/>
+            </filter>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="2.5" dy="3" stdDeviation="1.6" flood-color="#3a250c" flood-opacity=".45"/>
+            </filter>
+          </defs>
+          <rect width="300" height="190" fill="url(#glow)"/>
+          <rect width="300" height="190" fill="#fff" filter="url(#paper)"/>
+          <g id="scale"></g>
+          <text x="150" y="150" class="brand">CENTS</text>
+          <g id="needle" filter="url(#shadow)">
+            <line x1="150" y1="178" x2="150" y2="32" stroke="#1b1410" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M150 32 l-1.6 14 h3.2z" fill="#c0261b"/>
+          </g>
+          <circle cx="150" cy="178" r="13" fill="#2a1d14"/>
+          <circle cx="150" cy="178" r="5" fill="#8a7458"/>
+        </svg>
+        <div class="glass"></div>
+      </div>
     </div>
-  </div>
+
+    <div class="lamps">
+      <div class="lamp flat" id="lamp-flat"><i></i><span>Flat</span></div>
+      <div class="window"><div id="note">–</div></div>
+      <div class="lamp sharp" id="lamp-sharp"><i></i><span>Sharp</span></div>
+    </div>
+    <div class="lamps one">
+      <div class="lamp good" id="lamp-good"><i></i><span>In tune</span></div>
+    </div>
+    <p id="action" class="label">Pluck a string</p>
+  </section>
+
+  <section class="plate keys">
+    <span class="screw bl"></span><span class="screw br"></span>
+    <div id="strings" aria-label="Strings"></div>
+    <div class="foot">
+      <button id="reset" class="link">Start over</button>
+      <span id="detail">&nbsp;</span>
+      <button id="install" class="link" hidden>Install app</button>
+    </div>
+  </section>
+
+  <button id="tap" class="tap" hidden>Tap to switch the tuner on</button>
+  <p id="err" class="err" hidden></p>
 </main>
 <script src="pitch.js"></script>
 <script src="app.js"></script>
