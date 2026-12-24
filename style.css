@@ -31,8 +31,7 @@ button:focus-visible { outline: 3px solid var(--amp-piping); outline-offset: 3px
 .screw {
   position: absolute; width: 10px; height: 10px; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #f4f4f2, #6f6f6c 70%);
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.4);
-}
+  }
 .screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 4px; height: 2px; background: rgba(20,20,20,.7); transform: rotate(35deg); }
 .tl { left: 6px; top: 6px; } .tr { right: 6px; top: 6px; } .bl { left: 6px; bottom: 6px; } .br { right: 6px; bottom: 6px; }
 
@@ -52,9 +51,9 @@ h1 small { display: block; font-size: 11px; font-weight: 400; letter-spacing: .2
   padding: 12px;
   border-radius: 18px;
   background: linear-gradient(160deg, #3a3a3a, #0e0e0e 60%, #262626);
-  box-shadow: 0 0 0 2px var(--amp-piping), 0 10px 26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow: 0 10px 26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.18);
 }
-.dial { position: relative; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 2px #050505; }
+.dial { position: relative; border-radius: 8px; overflow: hidden; }
 .dial svg { display: block; width: 100%; height: auto; }
 .glass {
   position: absolute; inset: 0; pointer-events: none;
@@ -108,7 +107,7 @@ h1 small { display: block; font-size: 11px; font-weight: 400; letter-spacing: .2
 .str {
   position: relative; border: 0; border-radius: 50%; aspect-ratio: 1; min-height: 44px;
   background: radial-gradient(circle at 40% 30%, #4a4a4a, #1a1a1a 60%, #050505);
-  box-shadow: 0 0 0 2px #6d6d6a, 0 4px 6px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.25);
+  box-shadow: 0 4px 6px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.25);
   color: var(--amp-ink); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
   transition: transform .1s;
 }
@@ -116,11 +115,12 @@ h1 small { display: block; font-size: 11px; font-weight: 400; letter-spacing: .2
 .str small { font-size: 10px; letter-spacing: .08em; color: var(--amp-ink-dim); margin-top: 2px; }
 .str::after {
   content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%;
-  background: #14301e; box-shadow: 0 0 0 2px #6d6d6a;
+  background: #14301e;
 }
-.str.done::after { background: var(--amp-good); box-shadow: 0 0 0 2px #6d6d6a, 0 0 8px var(--amp-good); }
-.str.active { transform: translateY(2px); box-shadow: 0 0 0 2px var(--amp-piping), 0 0 0 4px #000, 0 1px 2px rgba(0,0,0,.7); }
-.str.locked { box-shadow: 0 0 0 2px var(--amp-sharp), 0 4px 6px rgba(0,0,0,.7); }
+.str.done::after { background: var(--amp-good); box-shadow: 0 0 8px var(--amp-good); }
+.str.active { transform: translateY(2px); background: radial-gradient(circle at 40% 30%, #fafaf7, #c9c9c6 60%, #8e8e8b); color: #111; box-shadow: 0 1px 2px rgba(0,0,0,.7), inset 0 2px 3px rgba(0,0,0,.35); }
+.str.active small { color: #4a4a48; }
+.str.locked { box-shadow: 0 0 10px 2px var(--amp-sharp), 0 4px 6px rgba(0,0,0,.7); }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--amp-ink-dim); }
 #detail { font-variant-numeric: tabular-nums; text-align: center; flex: 1; }
 .link { border: 0; background: none; min-height: 44px; padding: 0 2px; color: var(--amp-ink); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 600; }
@@ -128,9 +128,13 @@ h1 small { display: block; font-size: 11px; font-weight: 400; letter-spacing: .2
 .tap {
   position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); transform: translateX(-50%);
   border: 0; border-radius: 999px; padding: 0 26px; min-height: 52px; font-size: 17px; font-weight: 600; letter-spacing: .04em;
-  background: var(--amp-ink); color: #111; box-shadow: 0 0 0 2px #000, 0 6px 18px rgba(0,0,0,.6);
+  background: var(--amp-ink); color: #111; box-shadow: 0 6px 18px rgba(0,0,0,.6);
 }
 .err { margin: 0; text-align: center; color: var(--amp-ink); font-size: 15px; }
 
 @media (min-height: 760px) { #note { font-size: 64px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* No piping or outlines round the panels (AD, 2026-12-24). */
+.amp-plate { box-shadow: 0 8px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.8); }
+.amp-panel { box-shadow: 0 6px 14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); }

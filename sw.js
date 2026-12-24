@@ -1,7 +1,7 @@
 // Offline support: keep the app's files on the phone, refresh them in the background.
-var CACHE = 'tuner-v5';
+var CACHE = 'tuner-v6';
 var FILES = ['./', 'index.html', 'style.css', 'pitch.js', 'app.js', 'manifest.webmanifest',
-  'icons/amp-icon-192.png', 'icons/amp-icon-512.png', 'icons/amp-apple-touch-icon.png', 'icons/amp-icon-maskable-512.png', 'fonts/oswald.woff2',
+  'icons/amp2-icon-192.png', 'icons/amp2-icon-512.png', 'icons/amp2-apple-touch-icon.png', 'icons/amp2-icon-maskable-512.png', 'fonts/oswald.woff2',
   'style/amp.css', 'style/tolex.png'];
 
 self.addEventListener('install', function (e) {
