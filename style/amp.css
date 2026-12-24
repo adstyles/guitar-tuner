@@ -1,0 +1,117 @@
+/* Shared amp style for AD's guitar apps (Tuner and Woodshed).
+   Copy this file, tolex.png and grille.png into the app (e.g. /style/), then link amp.css
+   before the app's own stylesheet. Everything works offline: no web fonts or remote files.
+   Look: black textured amp covering, white piping, grey/silver control panel, black knobs,
+   white lettering. Colour only for status (the tuner's flat / in tune / sharp). */
+
+:root {
+  /* Surfaces */
+  --amp-black: #121212;        /* covering base colour, behind the texture */
+  --amp-panel: #1c1c1c;        /* inset black panels */
+  --amp-plate-hi: #d9d9d6;     /* control panel, top of the brushed grey gradient */
+  --amp-plate: #b3b3b0;        /* control panel, middle */
+  --amp-plate-lo: #8e8e8b;     /* control panel, bottom */
+  --amp-window: #0a0a0a;       /* display windows */
+  /* Lines and lettering */
+  --amp-piping: #f2f2ee;       /* white piping round panels */
+  --amp-ink: #f4f4f1;          /* white text on black */
+  --amp-ink-dim: #9a9a96;      /* secondary text on black */
+  --amp-ink-plate: #141414;    /* text printed on the grey control panel */
+  --amp-ink-plate-dim: #4a4a48;
+  --amp-line: #3a3a3a;         /* dividers on black */
+  /* Status colours: the only colour in either app */
+  --amp-good: #4dff8a;
+  --amp-flat: #ffb02e;
+  --amp-sharp: #ff4a3a;
+  /* Type: condensed, uppercase labels like amp panel lettering */
+  --amp-font: "Oswald", "DIN Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --amp-radius: 10px;
+  color-scheme: dark;
+}
+
+/* The covering: put on body (or any large surface). */
+.amp-covering, body.amp {
+  background-color: var(--amp-black);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.07), rgba(0,0,0,0) 60%),
+    url(tolex.png);
+  background-size: auto, 256px 256px;
+  color: var(--amp-ink);
+}
+
+/* Grille cloth, for a large decorative or content area. */
+.amp-grille {
+  background: #222 url(grille.png);
+  background-size: 192px 192px;
+  border-radius: var(--amp-radius);
+  box-shadow: inset 0 0 0 2px var(--amp-piping), inset 0 0 0 4px #000, inset 0 10px 24px rgba(0,0,0,.7);
+}
+
+/* Brushed grey control panel with white piping. Text on it uses --amp-ink-plate. */
+.amp-plate {
+  border-radius: var(--amp-radius);
+  color: var(--amp-ink-plate);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, rgba(0,0,0,.05) 1px 2px, rgba(255,255,255,0) 2px 4px),
+    linear-gradient(180deg, var(--amp-plate-hi), var(--amp-plate) 45%, var(--amp-plate-lo));
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--amp-piping), 0 8px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* Black inset panel with white piping, for content on black. */
+.amp-panel {
+  border-radius: var(--amp-radius);
+  background: linear-gradient(#202020, #151515);
+  box-shadow: 0 0 0 2px var(--amp-piping), 0 6px 14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Display window: black glass, recessed, with a silver rim. Text white; status colours glow. */
+.amp-window {
+  border-radius: 8px;
+  background: linear-gradient(var(--amp-window), #1b1b1b);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.9), 0 0 0 3px #bdbdba, 0 0 0 5px #4f4f4d;
+  color: var(--amp-ink);
+}
+
+/* Labels: amp-panel lettering. */
+.amp-label {
+  font-family: var(--amp-font);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 600;
+}
+
+/* Buttons: black, raised, white lettering. [aria-pressed=true] / [aria-checked=true] / .on = switched on:
+   pressed in, white face, black lettering. */
+.amp-btn {
+  font-family: var(--amp-font); text-transform: uppercase; letter-spacing: .08em; font-weight: 600;
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; cursor: pointer;
+  color: var(--amp-ink);
+  background: linear-gradient(#3a3a3a, #161616);
+  box-shadow: 0 3px 0 #000, 0 4px 8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.amp-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #000, inset 0 1px 0 rgba(255,255,255,.1); }
+.amp-btn[aria-pressed="true"], .amp-btn[aria-checked="true"], .amp-btn.on {
+  color: #111; background: linear-gradient(#fafaf7, #c9c9c6);
+  box-shadow: 0 1px 0 #000, inset 0 2px 3px rgba(0,0,0,.35);
+  transform: translateY(2px);
+}
+.amp-btn:focus-visible { outline: 3px solid var(--amp-piping); outline-offset: 3px; }
+
+/* Segmented switch (two to four positions): a recessed black track holding .amp-btn-like segments. */
+.amp-switch { display: flex; padding: 4px; border-radius: 9px; background: #0b0b0b; box-shadow: inset 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.25); }
+.amp-switch > button {
+  flex: 1; border: 0; border-radius: 6px; min-height: 40px; padding: 0 12px; background: none; cursor: pointer;
+  color: var(--amp-ink-dim); font-family: var(--amp-font); font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+}
+.amp-switch > button[aria-checked="true"], .amp-switch > button[aria-pressed="true"], .amp-switch > button.on {
+  color: #111; background: linear-gradient(#fafaf7, #c2c2bf); box-shadow: 0 2px 3px rgba(0,0,0,.7), inset 0 1px 0 #fff;
+}
+
+/* Round amp knob: black with a white pointer line. Use as a button face. */
+.amp-knob {
+  position: relative; border: 0; border-radius: 50%; aspect-ratio: 1; min-width: 44px; cursor: pointer;
+  color: var(--amp-ink);
+  background: radial-gradient(circle at 40% 30%, #4a4a4a, #1a1a1a 60%, #050505);
+  box-shadow: 0 0 0 2px #6d6d6a, 0 4px 6px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.25);
+}
+.amp-knob.on, .amp-knob[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--amp-piping), 0 0 0 4px #000, 0 4px 6px rgba(0,0,0,.7); }

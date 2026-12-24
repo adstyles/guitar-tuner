@@ -31,12 +31,12 @@
     out.push('<path d="' + arc(146, -52, -IN_TUNE) + '" stroke="#c98a1e" stroke-width="5" fill="none" opacity=".75"/>');
     out.push('<path d="' + arc(146, IN_TUNE, 52) + '" stroke="#c0392b" stroke-width="5" fill="none" opacity=".75"/>');
     out.push('<path d="' + arc(146, -IN_TUNE, IN_TUNE) + '" stroke="#1f9a4c" stroke-width="9" fill="none"/>');
-    out.push('<path d="' + arc(140, -52, 52) + '" stroke="#2a1d14" stroke-width="1.2" fill="none"/>');
+    out.push('<path d="' + arc(140, -52, 52) + '" stroke="#141414" stroke-width="1.2" fill="none"/>');
     for (var c = -50; c <= 50; c += 2) {
       var major = c % 10 === 0, mid = c % 10 !== 0 && c % 5 === 0;
       var len = major ? 14 : mid ? 9 : 5;
       var a = pt(140, c), b = pt(140 - len, c);
-      out.push('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#2a1d14" stroke-width="' + (major ? 1.8 : 1) + '"/>');
+      out.push('<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#141414" stroke-width="' + (major ? 1.8 : 1) + '"/>');
       if (major) {
         var t = pt(116, c);
         out.push('<text x="' + t[0] + '" y="' + (+t[1] + 4) + '"' + (c === 0 ? ' class="big"' : '') + '>' + Math.abs(c) + '</text>');
